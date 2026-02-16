@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AR Blog - পোস্ট</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="favicon.ico">
+</head>
+<body>
+<header>
+  <div class="logo">AR</div>
+  <a href="index.html">হোমপেজ</a>
+</header>
+
+<main>
+  <article>
+    <h1 id="post-title">পোস্টের শিরোনাম</h1>
+    <p id="post-date">Date</p>
+    <p id="post-category">Category</p>
+    <div id="post-content">পোস্টের কনটেন্ট এখানে দেখাবে।</div>
+  </article>
+</main>
+
+<script>
+  // Example: Fetch post from URL query (like ?post=sample.md)
+  const query = new URLSearchParams(window.location.search);
+  const postFile = query.get('post');
+
+  if(postFile){
+    fetch(`posts/${postFile}`)
+    .then(res => res.text())
+    .then(data => {
+      const lines = data.split('\n');
+      let title = '', category = '', date = '', content = [];
+      let inFrontMatter = true;
+      lines.forEach(line=>{
+        if(inFrontMatter){
+          if(line.startsWith('title:')) title = line.replace('title:','').trim();
+          if(line.startsWith('category:')) category = line.replace('category:','').trim();
+          if(line.startsWith('date:')) date = line.replace('date:','').trim();
+          if(line.trim()==='---') inFrontMatter=false;
+        } else {
+          content.push(line);
+        }
+      });
+      document.getElementById('post-title').innerText = title;
+      document.getElementById('post-date').innerText = date;
+      document.getElementById('post-category').innerText = category;
+      document.getElementById('post-content').innerText = content.join('\n');
+    });
+  }
+</script>
+</body>
+</html>

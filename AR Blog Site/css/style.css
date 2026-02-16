@@ -1,0 +1,9 @@
+body{font-family:'Noto Serif Bengali',sans-serif;background:#fff;color:#000;margin:0;padding:0;}
+.dark{background:#0f172a;color:#fff;}
+header{display:flex;justify-content:space-between;padding:10px 20px;align-items:center;background:#001f3f;color:#fff;}
+.logo{font-size:24px;font-weight:bold;color:#001f3f;}
+#search{width:100%;padding:10px;margin:10px 0;}
+#category-bar{display:flex;gap:5px;padding:10px;}
+#category-bar button{padding:5px 10px;cursor:pointer;}
+.post-card{border:1px solid #ccc;padding:10px;margin:10px 0;border-radius:8px;}
+.dark .post-card{border:1px solid #555;}
